@@ -1,0 +1,109 @@
+ :root {
+  --vert: #0f3b2e;
+  --vert-clair: #1b5a46;
+  --mangue: #ffb400;
+  --texte: #f6f1e4;
+  --rouge: #e0553a;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--vert);
+  color: var(--texte);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.accueil {
+  min-height: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
+}
+
+.resto {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mangue);
+}
+
+.ticket {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  border: 3px dashed var(--mangue);
+  border-radius: 1.25rem;
+  background: var(--vert-clair);
+}
+
+.ticket-label { font-size: 1rem; opacity: 0.85; }
+
+.ticket-numero {
+  font-size: clamp(5rem, 28vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--mangue);
+}
+
+h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 22rem;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: 0.9rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-principal {
+  background: var(--mangue);
+  color: var(--vert);
+  border: 2px solid var(--mangue);
+}
+
+.btn-secondaire {
+  background: transparent;
+  color: var(--texte);
+  border: 2px solid var(--texte);
+}
+
+.btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.btn:active { transform: scale(0.98); }
+
+.btn:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 3px;
+}
+
+.statut { min-height: 1.5rem; font-weight: 600; color: var(--mangue); }
+.statut.erreur { color: var(--rouge); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
